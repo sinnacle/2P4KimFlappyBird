@@ -9,12 +9,16 @@ public class Bird : MonoBehaviour
     public float upForce = 200f;
     private bool isDead = false;
     private Animator anim;
+    public AudioClip flap;
+    public AudioClip die;
+    AudioSource audioSource;
 
     // Start is called before the first frame update
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -35,17 +39,29 @@ public class Bird : MonoBehaviour
                 rb2d.AddForce(new Vector2(0, upForce));
                 //Play the flap animation
                 anim.SetTrigger("Flap");
+                //Play the flap sound
+                PlaySound(flap);
             }
         }
     }
     
     void OnCollisionEnter2D()
     {
+        //Im going to set velocity to 0 when the bird collides with an object so it stops moving
+        rb2d.velocity = Vector2.zero;
         //Set the bird to dead
         isDead = true;
         //Play the die animation
         anim.SetTrigger("Dead");
+        //Call the BirdDied function of the GameControl script
+        GameControl.instance.BirdDied();
+        //Play the die sound
+        PlaySound(die);
 
-        
+    }
+
+    public void PlaySound(AudioClip clip)
+    {
+        audioSource.PlayOneShot(clip);
     }
 }
