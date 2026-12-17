@@ -134,8 +134,8 @@ GameObject:
   - component: {fileID: 162268598}
   - component: {fileID: 162268597}
   - component: {fileID: 162268596}
-  - component: {fileID: 162268601}
   - component: {fileID: 162268600}
+  - component: {fileID: 162268601}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -281,7 +281,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1769358019}
-  - {fileID: 300096035}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &162268600
@@ -320,8 +319,8 @@ GameObject:
   - component: {fileID: 300096034}
   - component: {fileID: 300096033}
   - component: {fileID: 300096032}
-  - component: {fileID: 300096031}
   - component: {fileID: 300096030}
+  - component: {fileID: 300096031}
   m_Layer: 0
   m_Name: Ground (1)
   m_TagString: Untagged
@@ -486,12 +485,12 @@ Transform:
   m_GameObject: {fileID: 300096029}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 20.48, y: 0, z: 0}
+  m_LocalPosition: {x: 19.98, y: -2.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 444407143}
-  m_Father: {fileID: 162268599}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &429160364
 GameObject:
@@ -1686,6 +1685,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 162268599}
+  - {fileID: 300096035}
   - {fileID: 1166356694}
   - {fileID: 1177122053}
   - {fileID: 429160366}
